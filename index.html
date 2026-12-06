@@ -2990,6 +2990,22 @@ hr{display:none!important}
 
 /* Order navigation and compact header actions. */
 #drawer{z-index:100}
+@media(max-width:760px){
+  #drawer :is(#details,#newForm) .grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #drawer :is(#details,#newForm) .field input[type="date"]{
+    -webkit-appearance:none;
+    appearance:none;
+    display:block;
+    box-sizing:border-box;
+    max-width:100%;
+  }
+  #drawer :is(#details,#newForm) input[type="date"]::-webkit-date-and-time-value{
+    min-width:0;
+    text-align:left;
+  }
+}
 .order-drawer .drawer-title{flex:1;min-width:0}
 .order-drawer .drawer-title h2,.order-drawer .drawer-title p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .order-drawer .drawer-title h2{line-height:24px}
