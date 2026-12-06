@@ -347,7 +347,6 @@ async function mountProductionMixtures(drawer,order,{onChange=()=>{}}={}){
       const itemCard=editButton.closest('article');
       if(!item||!itemCard)return;
       itemCard.querySelector('.item-mixture')?.remove();
-      itemCard.querySelector('.mixture-generate')?.remove();
       const host=document.createElement('section');
       host.className='item-mixture';
       host.innerHTML=`<div class="mixture-item-controls"><div class="field"><label>Mezcla<select aria-label="Mezcla para ${esc(item.codigo||'ítem')}" ${loading?'disabled':''}><option value="">Sin mezcla asignada</option>${recipes.map(r=>`<option value="${esc(r.id)}" ${item.mezcla_id===r.id?'selected':''}>${esc(r.nombre)}</option>`).join('')}</select></label></div><button type="button" class="btn secondary mixture-generate" aria-label="Generar dosificación" title="Generar dosificación" ${loading?'disabled':''}><img class="item-action-icon" src="assets/icons/bolt.png" alt="" width="24" height="24"></button></div><div class="item-mixture-summary"></div><p class="mixture-assignment-status" role="status"></p>`;
@@ -374,7 +373,10 @@ async function mountProductionMixtures(drawer,order,{onChange=()=>{}}={}){
         finally{select.disabled=false;generate.disabled=false}
       };
       generate.onclick=()=>renderDosage(host,item,generate);
-      itemCard.querySelector('.item-actions').append(generate);
+      const actions=document.createElement('div');
+      actions.className='mixture-item-buttons';
+      generate.before(actions);
+      actions.append(generate);
       if((drawer._itemDosageRecords||[]).some(row=>row.item_id===item.id)){
         const history=document.createElement('button');
         history.type='button';
@@ -383,7 +385,7 @@ async function mountProductionMixtures(drawer,order,{onChange=()=>{}}={}){
         history.setAttribute('aria-label','Ver registros de cargue de '+(item.codigo||'ítem'));
         history.innerHTML='<img class="item-action-icon" src="assets/icons/history.png" alt="" width="24" height="24">';
         history.onclick=()=>openItemDosageHistory(item,history);
-        host.querySelector('.mixture-item-controls').append(history);
+        actions.append(history);
       }
     });
   };

@@ -124,9 +124,20 @@
 
 .mixture-cement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 
-/* El registro de cargues queda junto al selector de mezcla. */
-#items .item-work-row .mixture-item-controls{grid-template-columns:minmax(0,1fr)}
-#items .item-work-row .mixture-item-controls:has(.mixture-history){grid-template-columns:minmax(0,1fr) auto}
+/* La dosificación y el historial quedan al lado del selector. */
+#items .mixture-item-buttons{display:flex;gap:5px}
+#items .mixture-item-buttons .mixture-generate{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px!important;
+  min-width:32px;
+  height:32px!important;
+  min-height:32px!important;
+  padding:0!important;
+}
+#items .mixture-generate:focus-visible{outline:2px solid #7e22ce;outline-offset:2px}
+.production-view-only .mixture-item-buttons:not(:has(.mixture-history)){display:none!important}
 #items .mixture-history{display:inline-flex;align-items:center;justify-content:center;width:32px!important;min-width:32px;height:32px!important;min-height:32px!important;padding:0!important;background:#fff4cf!important;border-color:#eadca5!important;color:#80611b!important}
 #items .mixture-history:hover{background:#ffedb0!important}
 #items .mixture-history:focus-visible{outline:2px solid #a67c20;outline-offset:2px}
