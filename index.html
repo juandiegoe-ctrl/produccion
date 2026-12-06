@@ -3036,14 +3036,29 @@ hr{display:none!important}
 .order-drawer .drawer-action:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:760px){.order-drawer .drawer-head{min-height:73px;gap:10px}.order-drawer .drawer-actions{gap:5px}}
 
-/* Distinct colors for the order sections. */
+/* Illustrated navigation inside the order drawer. */
 .order-drawer .tabs .tab[data-tab="details"]{--tab-color:#1d4ed8;--tab-tint:#eff6ff;--tab-border:#bfdbfe}
 .order-drawer .tabs .tab[data-tab="items"]{--tab-color:#047857;--tab-tint:#ecfdf5;--tab-border:#a7f3d0}
 .order-drawer .tabs .tab[data-tab="dosageRecords"]{--tab-color:#7e22ce;--tab-tint:#faf5ff;--tab-border:#e9d5ff}
-.order-drawer .tabs .tab{background:var(--tab-tint);color:var(--tab-color);border-color:var(--tab-border)}
-.order-drawer .tabs .tab.active{background:var(--tab-color);color:#fff;border-color:var(--tab-color)}
-.order-drawer .tabs .tab:hover{filter:brightness(.96)}
+.order-drawer .tabs .tab{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:42px;
+  padding:6px 10px;
+  background:#fff;
+  color:var(--ink);
+  border-color:var(--line);
+}
+.order-drawer .tabs .tab img{display:block;width:24px;height:24px;flex:none}
+.order-drawer .tabs .tab:hover,
+.order-drawer .tabs .tab.active{background:var(--tab-tint);color:var(--tab-color);border-color:var(--tab-border)}
+.order-drawer .tabs .tab.active{box-shadow:inset 0 -2px var(--tab-color)}
 .order-drawer .tabs .tab:focus-visible{outline:2px solid var(--tab-color);outline-offset:3px}
+@media(max-width:380px){
+  .order-drawer .tabs .tab{padding-inline:7px;gap:4px;font-size:13px}
+  .order-drawer .tabs .tab img{width:21px;height:21px}
+}
 
 /* Compact printed order identity and general information. */
 .document .document-head{align-items:center;padding-bottom:10px;margin-bottom:10px;gap:16px}
@@ -3941,9 +3956,9 @@ async function openOrder(id){
     </div>
 
     <nav class="tabs" aria-label="Secciones de la orden">
-      <button class="tab active" data-tab="details" aria-pressed="true">Orden</button>
-      <button class="tab" data-tab="items" aria-pressed="false">Ítems</button>
-      <button class="tab" data-tab="dosageRecords" aria-pressed="false">Mezclas</button>
+      <button type="button" class="tab active" data-tab="details" aria-pressed="true"><img src="assets/icons/orders.png" alt="" width="24" height="24">Orden</button>
+      <button type="button" class="tab" data-tab="items" aria-pressed="false"><img src="assets/icons/items.png" alt="" width="24" height="24">Ítems</button>
+      <button type="button" class="tab" data-tab="dosageRecords" aria-pressed="false"><img src="assets/icons/mixtures.png" alt="" width="24" height="24">Mezclas</button>
     </nav>
 
     <section id="details" class="panel">
