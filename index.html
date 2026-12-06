@@ -3007,8 +3007,12 @@ hr{display:none!important}
   }
 }
 .order-drawer .drawer-title{flex:1;min-width:0}
-.order-drawer .drawer-title h2,.order-drawer .drawer-title p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.order-drawer .drawer-title h2{line-height:24px}
+.order-drawer .drawer-title p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order-drawer .drawer-title h2{
+  font-size:clamp(27px,3.6vw,42px)!important;
+  line-height:1.08;
+  overflow-wrap:anywhere;
+}
 .order-drawer .drawer-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .order-drawer .drawer-action,.order-drawer .drawer-actions .close{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:21px;font-weight:700}
 .order-drawer .drawer-action.active{background:#000;color:#fff;border-color:#000}
@@ -3034,7 +3038,17 @@ hr{display:none!important}
 }
 .order-drawer .drawer-actions .close:hover{background:#a31f1f;border-color:#a31f1f}
 .order-drawer .drawer-action:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media(max-width:760px){.order-drawer .drawer-head{min-height:73px;gap:10px}.order-drawer .drawer-actions{gap:5px}}
+@media(max-width:760px){
+  .order-drawer .order-header{position:sticky;top:0;z-index:12}
+  .order-drawer .order-header :is(.drawer-head,.tabs){position:static}
+  .order-drawer .drawer-head{min-height:73px;gap:10px}
+  .order-drawer .drawer-actions{gap:5px}
+}
+@media(max-width:520px){
+  .order-drawer .drawer-head{flex-wrap:wrap}
+  .order-drawer .drawer-title{flex-basis:100%}
+  .order-drawer .drawer-actions{margin-left:auto}
+}
 
 /* Illustrated navigation inside the order drawer. */
 .order-drawer .tabs .tab[data-tab="details"]{--tab-color:#1d4ed8;--tab-tint:#eff6ff;--tab-border:#bfdbfe}
@@ -3957,25 +3971,27 @@ async function openOrder(id){
   drawer._reloadDosageRecords=null;
   drawer._itemDosageRecords=[];
   drawer.innerHTML=`<div class="drawer-card order-drawer">
-    <div class="drawer-head">
-      <div class="drawer-title">
-        <h2 title="${esc(order.numero_op||'SIN OP')} — ${esc(order.cliente)}">${esc(order.numero_op||'SIN OP')} — ${esc(order.cliente)}</h2>
-        <p>${esc(order.producto||'')}</p>
+    <div class="order-header">
+      <div class="drawer-head">
+        <div class="drawer-title">
+          <h2 title="${esc(order.numero_op||'SIN OP')} — ${esc(order.cliente)}">${esc(order.numero_op||'SIN OP')} — ${esc(order.cliente)}</h2>
+          <p>${esc(order.producto||'')}</p>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="drawer-action" data-tab="document" aria-label="Documento e impresión" title="Documento e impresión" aria-pressed="false">
+            <img class="item-action-icon" src="assets/icons/printer.png" alt="" width="24" height="24">
+          </button>
+          <button type="button" class="drawer-action" data-tab="costs" aria-label="Costos" title="Costos" aria-pressed="false"><span aria-hidden="true">$</span></button>
+          <button type="button" class="close" aria-label="Cerrar orden" title="Cerrar orden"><span aria-hidden="true">×</span></button>
+        </div>
       </div>
-      <div class="drawer-actions">
-        <button type="button" class="drawer-action" data-tab="document" aria-label="Documento e impresión" title="Documento e impresión" aria-pressed="false">
-          <img class="item-action-icon" src="assets/icons/printer.png" alt="" width="24" height="24">
-        </button>
-        <button type="button" class="drawer-action" data-tab="costs" aria-label="Costos" title="Costos" aria-pressed="false"><span aria-hidden="true">$</span></button>
-        <button type="button" class="close" aria-label="Cerrar orden" title="Cerrar orden"><span aria-hidden="true">×</span></button>
-      </div>
-    </div>
 
-    <nav class="tabs" aria-label="Secciones de la orden">
-      <button type="button" class="tab active" data-tab="details" aria-pressed="true"><img src="assets/icons/orders.png" alt="" width="24" height="24">Orden</button>
-      <button type="button" class="tab" data-tab="items" aria-pressed="false"><img src="assets/icons/items.png" alt="" width="24" height="24">Ítems</button>
-      <button type="button" class="tab" data-tab="dosageRecords" aria-pressed="false"><img src="assets/icons/mixtures.png" alt="" width="24" height="24">Mezclas</button>
-    </nav>
+      <nav class="tabs" aria-label="Secciones de la orden">
+        <button type="button" class="tab active" data-tab="details" aria-pressed="true"><img src="assets/icons/orders.png" alt="" width="24" height="24">Orden</button>
+        <button type="button" class="tab" data-tab="items" aria-pressed="false"><img src="assets/icons/items.png" alt="" width="24" height="24">Ítems</button>
+        <button type="button" class="tab" data-tab="dosageRecords" aria-pressed="false"><img src="assets/icons/mixtures.png" alt="" width="24" height="24">Mezclas</button>
+      </nav>
+    </div>
 
     <section id="details" class="panel">
       <div class="card"><h3>Información general</h3><div class="grid">
