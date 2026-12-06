@@ -2996,6 +2996,15 @@ hr{display:none!important}
 .order-drawer .drawer-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .order-drawer .drawer-action,.order-drawer .drawer-actions .close{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:21px;font-weight:700}
 .order-drawer .drawer-action.active{background:#000;color:#fff;border-color:#000}
+.order-drawer .drawer-actions .close{
+  background:#bd2727;
+  border-color:#bd2727;
+  color:#fff;
+  font-size:22px;
+  font-weight:700;
+  line-height:1;
+}
+.order-drawer .drawer-actions .close:hover{background:#a31f1f;border-color:#a31f1f}
 .order-drawer .drawer-action:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:760px){.order-drawer .drawer-head{min-height:73px;gap:10px}.order-drawer .drawer-actions{gap:5px}}
 
@@ -3899,7 +3908,7 @@ async function openOrder(id){
           <img class="item-action-icon" src="assets/icons/printer.png" alt="" width="24" height="24">
         </button>
         <button type="button" class="drawer-action" data-tab="costs" aria-label="Costos" title="Costos" aria-pressed="false"><img class="item-action-icon" src="assets/icons/money.png" alt="" width="24" height="24"></button>
-        <button type="button" class="close" aria-label="Cerrar orden" title="Cerrar orden"><img class="item-action-icon" src="assets/icons/close.png" alt="" width="24" height="24"></button>
+        <button type="button" class="close" aria-label="Cerrar orden" title="Cerrar orden"><span aria-hidden="true">×</span></button>
       </div>
     </div>
 
