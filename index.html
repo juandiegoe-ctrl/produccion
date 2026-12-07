@@ -3273,7 +3273,7 @@ hr{display:none!important}
 
 
 /* Compact information status in both order list layouts. */
-.order-info-code{display:flex;align-items:center;gap:8px}
+.order-info-code{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:8px}
 #list .order-info-indicator{
   display:inline-grid;
   place-items:center;
@@ -3290,7 +3290,7 @@ hr{display:none!important}
 #list .order-info-indicator img{display:block;width:24px;height:24px;pointer-events:none}
 #list .order-info-indicator:hover{background:#eceef1}
 #list .order-info-indicator:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-#list tr.row .mobile-order-summary{grid-template-columns:minmax(0,1fr) 24px auto 16px}
+#list tr.row .mobile-order-summary{grid-template-columns:minmax(0,1fr) 24px 64px 16px}
 
 .sidebar .nav .nav-icon-button:not(.hidden){
   display:flex!important;
